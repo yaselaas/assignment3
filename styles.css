@@ -1,0 +1,365 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #5a4a42;
+    background-color: #fef9f7;
+}
+
+/* Flower Shop Color Palette */
+:root {
+    --soft-pink: #f8e2e7;
+    --light-pink: #f5d7dc;
+    --dusty-rose: #d4a5a5;
+    --sage-green: #a8b8a8;
+    --mint-green: #c8e6c9;
+    --cream: #faf3e0;
+    --warm-beige: #e6d2c4;
+    --dark-brown: #6d4c41;
+    --light-lavender: #e6e6fa;
+}
+
+/* Part 0: Flexbox Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--sage-green);
+    color: white;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+}
+
+/* Part 1: Flexbox Cards */
+.cards-section {
+    padding: 3rem 2rem;
+    background-color: var(--cream);
+}
+
+.cards-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    color: var(--dark-brown);
+}
+
+.cards-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--light-pink);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 1rem 1rem 0.5rem;
+    font-size: 1.3rem;
+    color: var(--dark-brown);
+}
+
+.card p {
+    padding: 0 1rem 1rem;
+    flex-grow: 1;
+    color: var(--dark-brown);
+}
+
+.card button {
+    margin: 0 1rem 1rem;
+    padding: 0.7rem 1.5rem;
+    background-color: var(--dusty-rose);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Part 2: Grid Layout */
+.grid-layout {
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-rows: 100px 400px 100px;
+    grid-template-columns: 250px 1fr;
+    gap: 1rem;
+    padding: 2rem;
+    background-color: #fffaf0;
+}
+
+.grid-header {
+    grid-area: header;
+    background-color: var(--soft-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-brown);
+}
+
+.grid-sidebar {
+    grid-area: sidebar;
+    background-color: var(--mint-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-brown);
+}
+
+.grid-main {
+    grid-area: main;
+    background-color: var(--light-lavender);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-brown);
+}
+
+.grid-footer {
+    grid-area: footer;
+    background-color: var(--dark-brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Part 3: Image Gallery */
+.gallery-section {
+    padding: 3rem 2rem;
+    background-color: var(--dark-brown);
+}
+
+.gallery-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    color: white;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 4/3;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-item .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(109, 76, 65, 0.8);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Part 4: Portfolio Page */
+.portfolio-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fffaf0;
+}
+
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--dark-brown);
+    color: white;
+}
+
+.portfolio-logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+.portfolio-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.portfolio-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+}
+
+.portfolio-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    flex-grow: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid var(--light-pink);
+}
+
+.project-card h3 {
+    color: var(--dark-brown);
+}
+
+.project-card p {
+    flex-grow: 1;
+    color: var(--dark-brown);
+}
+
+.project-card button {
+    padding: 0.7rem 1.5rem;
+    background-color: var(--dusty-rose);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.portfolio-sidebar {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--mint-green);
+}
+
+.portfolio-sidebar h3 {
+    color: var(--dark-brown);
+    margin-bottom: 1rem;
+}
+
+.portfolio-sidebar ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.portfolio-sidebar li {
+    margin-bottom: 0.5rem;
+    color: var(--dark-brown);
+}
+
+.portfolio-footer {
+    background-color: var(--dark-brown);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar, .portfolio-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .nav-links, .portfolio-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .portfolio-main {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+    }
+    
+    .grid-layout {
+        grid-template-areas: 
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 1rem;
+        padding: 1.5rem 1rem;
+    }
+    
+    .gallery-container {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    
+    .cards-container {
+        gap: 1.5rem;
+    }
+    
+    .card {
+        min-width: 250px;
+    }
+}
